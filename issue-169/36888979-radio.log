@@ -1,0 +1,269 @@
+[05:50:23] custom-radio: session started
+[05:50:23] custom-radio: GTA6 Custom Radio 2.0.4, game started by C:\Users\KJ111\OneDrive\Desktop\GTA 6\LMB\larp.exe
+[05:50:23] vise: VISE 1.1.0 (vise_core.dll has no version, vise-bundle.json 1.1.0) in C:\Users\KJ111\OneDrive\Desktop\GTA 6\LMB
+[05:50:23] vise: its plugins here: vise-luau ?, vise-menu ?, vise-mnk ?, vise-textures ?, vise-vfs ?
+[05:50:23] vise: picture site asset (game+4037A10): 41 56 56 57 53 48 83 EC 58 48 89 CF 4C 89 C1 4D 89 CE E9 D9 
+[05:50:23] vise: picture site ready (game+13B8A20): 41 57 41 56 41 55 41 54 56 57 53 48 83 EC 30 4C 8B 79 08 8B 
+[05:50:23] vise: picture site size (game+15BE960): 56 48 83 EC 20 48 C7 01 00 00 00 00 48 85 D2 74 55 E9 8A 16 
+[05:50:23] custom-radio: Spotify levels (call 15, dialogue 25, cutscene 20)
+[05:50:23] custom-radio: parked Spotify early fade, range 35.0 m, outside 70%
+[05:50:23] club lights: ready (the game's lights and dancers can follow the beat of your music)
+[05:50:23] club lights: dancers ready
+[05:50:23] club lights: calm and wild parts ready
+[05:50:23] native radio: on (Custom is a station of its own: own track, song and decoder); 90 native stations
+[05:50:23] custom-radio: game audio requested 1, attached 1, auto car 0, tap count 2
+[05:50:23] places: clubs, bars and shops with fixed music can play your stations too (place_music=1), not during a mission
+[05:50:24] places: speakers ready, interiors ready
+[05:50:24] world mix: any genre: about 10% of the stations picked for cars and 10% for places become Custom (world_genre=any)
+[05:50:24] world mix: Custom: about 10.00% of the picks for cars and 10.00% for places
+[05:50:24] custom-radio: TIDAL is not installed; its source stays hidden
+[05:50:24] custom-radio: 5 music files, mode=wheel, data folder C:\Users\KJ111\OneDrive\Desktop\GTA 6\LMB\plugins\gta6-custom-radio
+[05:50:24] custom-radio: Custom starts on its last source: Local Music
+[05:50:24] controller: reading the DualSense directly (product 0CE6)
+[05:50:24] level: songs evened out to -12 LUFS (track gain first, at most +12 dB)
+[05:50:24] stations: separate_stations=0: Custom holds all your sources (as always); stations\ folders are not on the wheel
+[05:50:24] radiovol: hooked the audio variable setter at game+5320C60 (radio volume on variable C63CEFF9)
+[05:50:24] radios: watching the game's radio objects (hook at game+4BF73E0)
+[05:50:24] custom-radio: remembered: last choice another station
+[05:50:24] logo: using bundled CUSTOM artwork as Custom's logo
+[05:50:24] text: hooked dictionary lookup at game+4FFE10; Custom label F60CF1EA
+[05:50:24] native radio: VISE 0.9 or newer; using the radio's own pause row
+[05:50:24] native radio: pause entries: settings rows entry bytes differ; nothing installed
+[05:50:24] native radio: Settings already in use. Using the pause-only compatibility panel.
+[05:50:24] custom-radio: ready. Pick Custom on the radio wheel in a vehicle.
+[05:50:58] places: interior with a list 00008982: plays station 9B76AC83
+[05:50:58] places: interior with a list 00008981: plays station C93A6878
+[05:51:00] overlay: game picture 5160x2160, game window 3440x1440
+[05:51:00] logo: Custom's logo comes from VISE's pictures
+[05:51:00] song: entity station lookup found; song lines follow each radio's station exactly
+[05:51:00] song: hooked the radio song / artist text natives at game+4C0BBD0 / game+4C0BD00 (answer only for Custom)
+[05:51:00] meta: hooked audio metadata lookup at game+4E7E0F0 (answers only for Custom)
+[05:51:00] world mix: the game's station list picker answers the mod's own station lists (tuning by name)
+[05:51:00] text: template +00: 00007ff6fc6e1a20 0000001d40562c72
+[05:51:00] text: template +10: 00007ff6fc6e1a20 0000001d40562c8d
+[05:51:00] text: template +20: 00007ff6fc6e1a20 0000001d40562c97
+[05:51:00] text: template +30: 00007ff6fc6e1a20 0000001d40562dac
+[05:51:00] text: template text at +08 (UTF-8): "Thrillbilly Mud Club Radio"
+[05:51:00] text: Custom label F60CF1EA now reads "Custom"
+[05:51:00] custom-radio: Custom text label check: exists
+[05:51:00] wheel: obj 10e2b4890 count 141 wheel 22
+[05:51:00] wheel: tpl +000: 3081ac2f01000000 0e00000000000000 2000000001000000 5081ac2f01000000
+[05:51:00] wheel: tpl +020: 30366f7f02000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +040: 0000000000000000 0000000000000000 a000000001000000 0000000000000000
+[05:51:00] wheel: tpl +060: 0000000000000000 0100000000000000 75164b1c00000000 0000000000000000
+[05:51:00] wheel: tpl +080: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +0A0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +0C0: 8001000001000000 0000000000000000 0000000000000000 0100000000000000
+[05:51:00] wheel: tpl +0E0: 5c4f81c500000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +100: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +120: 0a0000000a000000 0000000000000000 ecc836b9bb77ef9d 0aa66310a9fecd76
+[05:51:00] wheel: tpl +140: 7dadb47ceec836b9 bd77ef9d7eadb47c 6badb47cad2c9c1d 00000000ffffffff
+[05:51:00] wheel: tpl +160: 7f00000000000000 0000000000000000 00000000e8030000 0000000000000000
+[05:51:00] wheel: tpl +180: 0000000000000000 0100000000000000 c882ac2f01000000 0000000000000000
+[05:51:00] wheel: tpl +1A0: 6002000001000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +1C0: 2400000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +1E0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +200: 0000000000000000 0000000000000000 d002000001000000 0000000000000000
+[05:51:00] wheel: tpl +220: 0000000000000000 0100000000000000 e62dda4400000000 0000000000000000
+[05:51:00] wheel: tpl +240: 0000000000000000 0000000000000000 0000000000000000 ffffffff00000000
+[05:51:00] wheel: tpl +260: 0100000000000000 a083ac2f01000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +280: 0000000000000000 0000000000000000 0000000000000000 2400000000000000
+[05:51:00] wheel: tpl +2A0: e697ddbc00000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +2C0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +2E0: 0000000000000000 0000000000000000 b003000001000000 0000000000000000
+[05:51:00] wheel: tpl +300: 0000000000000000 0100000000000000 0b816f7100000000 0000000000000000
+[05:51:00] wheel: tpl +320: 0000000000000000 0000000000000000 ffffffff00000000 0000000000000000
+[05:51:00] wheel: tpl +340: 7f00000000000000 7f00000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +360: e012430e01000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +380: d8c3410e01000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +3A0: 000000000000f0bf 0000000000000000 0000000000000000 e09d072f01000000
+[05:51:00] wheel: tpl +3C0: 0b00000000000000 0700000000000001 30e15f2f01000000 1d00000000000000
+[05:51:00] wheel: tpl +3E0: 1300000000000001 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +400: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +420: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +440: 0000000001000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +460: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +480: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +4A0: 0000000000000000 0000000000000000 0000000001000000 0000000000000000
+[05:51:00] wheel: tpl +4C0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +4E0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +500: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +520: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +540: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +560: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +580: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +5A0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +5C0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +5E0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +600: 0000000007000000 0000000000000000 0700000000000000 cf986dc6ffffffff
+[05:51:00] wheel: tpl +620: 000000006ea23045 0000000000000000 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +640: 20bcbe4c0000803f ffffffff00000100 0000000000000000 0000000000000000
+[05:51:00] wheel: tpl +660: 9087ac2f60060000 7006000000000104 a087ac2f01000000 1100000000000000
+[05:51:00] wheel: long show: Custom plays station 914C61B6's track list (11 entries)
+[05:51:00] wheel: tpl-asset +000: 1002a0aaaa000000 352808f2d0070000 000000007a222000 b0282000b1282000
+[05:51:00] wheel: tpl-asset +020: 7f28200042282000 43282000ffffffff db27200000000000 0600000007000000
+[05:51:00] wheel: tpl-asset +040: b2282000ffffffff 04000000b3282000 ffffffff04000000 b4282000ffffffff
+[05:51:00] wheel: tpl-asset +060: 00000000b5282000 ffffffff00000000 b6282000ffffffff 00000000b7282000
+[05:51:00] wheel: clone 000002ACFE460000 (F60CF1EA) from template 12fac8130 (4 self-pointers rebased, asset 224 bytes)
+[05:51:00] world mix: Custom has no genre of its own (world_genre=any): world_share decides how often
+[05:51:00] wheel: Custom added to the wheel at slot 22 (wheel now 23, total 142)
+[05:51:00] wheel: obj +000: 0000000017000000 0000000000000000 0000000000000000 01000101d0e1be00
+[05:51:00] wheel: obj +020: e006ac2f01000000 0000000010e2be00 301aac2f01000000 0100000050e2be00
+[05:51:00] wheel: F60CF1EA's logo is the new texture 55930B4670EDF6AB
+[05:51:00] wheel: ui table 12f4a8810 count 24 capacity 24
+[05:51:00] wheel: ui table moved to 000002ACFE470000 with a F60CF1EA record (label F60CF1EA) ok
+[05:51:00] spotify: follow car radio power OFF (parked fade)
+[05:51:00] custom-radio: on foot, no car radio to restore; the restore wait is over
+[05:51:00] radio HUD: for VISE's overlay: body font ready, heading font ready, 41 button pictures
+[05:51:00] game-sound: Custom set to songs only (no ads or talk segments)
+[05:51:00] radiovol: game volume sliders 10 10 10 10 10 0
+[05:51:00] radio HUD: overlay windows bar=1 controls=1 note=1 track=1 lyric=1
+[05:51:00] radio HUD: renderer=window
+[05:51:00] native radio: Custom gets its own shuffle bag (18 slots)
+[05:51:00] native radio: Custom gets its own track table
+[05:51:00] places: list 02600482: plays station A7E0B216
+[05:51:02] radio HUD: VISE overlay bound (HUD callback)
+[05:51:02] radio HUD: renderer=VISE
+[05:51:02] bar: watching the swap chain's size (VISE's overlay draws in it)
+[05:51:03] radios: radio object 0002003C6B30ED97: off (station 00000000)
+[05:51:04] radios: radio object 000200766B30ED97: off (station 00000000)
+[05:51:13] radio HUD: renderer=waiting for game
+[05:51:14] native radio: no script ticks while paused (VISE 0.6); the settings page runs from the overlay's frames
+[05:51:14] radio HUD: renderer=VISE
+[05:51:24] radios: a radio object is gone
+[05:52:06] native radio: Custom's track starts (sound 002FFE96)
+[05:52:06] native radio: Custom's track starts (sound 002FFE96)
+[05:52:06] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:52:06] native radio: Custom's voice playing
+[05:52:06] native radio: 0 s of music played; music in 0.0/s, taken 0.0/s (+0.000%); cushion 0.00 s, rebuilt 0, waiting pumps 2; lowest game buffer 0 bytes, short pumps 0, cushion used 0
+[05:52:06] club lights: your music now: no beat found, a normal part
+[05:52:06] places: you hear Custom's music on foot (interior 0, room 00000000, at -2394 934 4)
+[05:52:06] custom-radio: music runs (car 0, left car 0, speaker 0, place 1, passing 0, paused 0)
+[05:52:06] level: Beyoncé - BODYGUARD (Official Lyric Video): measured -8.6 LUFS, gain -3.5 dB
+[05:52:06] custom-radio: [Local Music] Beyoncé - BODYGUARD (Official Lyric Video)
+[05:52:06] custom-radio: wheel label now shows songs, e.g. "Custom"
+[05:52:06] cover: no picture for Beyoncé - BODYGUARD (Official Lyric Video)
+[05:52:06] custom-radio: radio clock: 63 s away, on to 1:03
+[05:52:07] native radio: Custom's voice plays your music (song F8D, The Vault's, buffer 0)
+[05:52:08] custom-radio: game radio station 00000000 (wheel current=clone: 0)
+[05:52:08] custom-radio: car radio off
+[05:52:08] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -2393 931 4)
+[05:52:08] custom-radio: game radio station F60CF1EA = Custom (wheel current=clone: 0)
+[05:52:08] radios: radio object 000200766B30ED97: off, on Custom (station F60CF1EA)
+[05:52:09] club lights: Custom: 117.5 beats per minute
+[05:52:09] custom-radio: car radio on
+[05:52:09] card: [Custom] Beyoncé - BODYGUARD (Official Lyric Video) (station)
+[05:52:09] radio HUD fit: gameplay map=unknown gps=unknown stats=unknown; estimated radar=1 vehicle-name=1 right-stats=0 scale=1.00 edges=0
+[05:52:09] bar: VISE overlay draws at 3440x1440 (game window 3440x1440)
+[05:52:09] radio HUD: VISE loaded the body font (36 px letters, 45.6 px line)
+[05:52:09] radio HUD: VISE loaded the heading font (33 px letters, 43.2 px line)
+[05:52:09] radios: radio object 000200766B30ED97: on, on Custom (station F60CF1EA)
+[05:52:10] native radio: a voice of station buffer 0 ended after 3.0 s (playing; position 320131806 of 481352000; 0.35 s of music ready)
+[05:52:16] song: the radio wheel now gets Custom's song / artist lines
+[05:52:16] radio HUD: car enter, quick-select shown, last query 31 ms ago
+[05:52:16] bar: shown
+[05:52:16] radio HUD fit: car wheel map=unknown gps=unknown stats=unknown; estimated radar=0 vehicle-name=0 right-stats=1 scale=1.00 edges=0
+[05:52:19] radio HUD: car exit, quick-select unknown, last query 78 ms ago
+[05:52:19] bar: hidden
+[05:52:32] custom-radio: game radio station 00000000 (wheel current=clone: 0)
+[05:52:32] radio HUD fit: gameplay map=unknown gps=unknown stats=unknown; estimated radar=1 vehicle-name=1 right-stats=0 scale=1.00 edges=0
+[05:52:32] custom-radio: game radio station F60CF1EA = Custom (wheel current=clone: 1)
+[05:52:51] custom-radio: car radio off
+[05:52:51] radios: radio object 000200766B30ED97: off, on Custom (station F60CF1EA)
+[05:52:52] places: you hear Custom's music on foot (interior 0, room 00000000, at -1902 1359 22)
+[05:53:06] native radio: 63 s of music played; music in 48587.0/s, taken 50444.1/s (+3.822%); cushion 0.73 s, rebuilt 0, waiting pumps 18; lowest game buffer 0 bytes, short pumps 0, cushion used 2
+[05:53:06] club lights: your music now: 119.0 beats per minute, a wild part
+[05:53:16] native radio: a voice of station buffer 0 ended after 70.5 s (playing; position 12984830 of 481352000; 0.74 s of music ready)
+[05:53:18] native radio: Custom's voice stopped
+[05:53:21] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -1898 1360 22)
+[05:53:21] custom-radio: music stops (car 0, left car 0, speaker 0, place 0, passing 0, paused 0)
+[05:53:49] native radio: Custom's track starts (sound 002FFE96)
+[05:53:49] native radio: Custom's track starts (sound 002FFE96)
+[05:53:49] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:53:49] places: you hear Custom's music on foot (interior 0, room 00000000, at -1898 1360 22)
+[05:53:49] custom-radio: music runs (car 0, left car 0, speaker 0, place 1, passing 0, paused 0)
+[05:53:49] native radio: Custom's voice playing
+[05:53:49] custom-radio: radio clock: 28 s away, on to 2:46
+[05:53:52] custom-radio: game radio station 00000000 (wheel current=clone: 0)
+[05:53:52] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -1901 1359 22)
+[05:53:52] custom-radio: game radio station F60CF1EA = Custom (wheel current=clone: 1)
+[05:53:53] custom-radio: car radio on
+[05:53:53] card: [Custom] Beyoncé - BODYGUARD (Official Lyric Video) (station)
+[05:53:54] radios: radio object 000200766B30ED97: on, on Custom (station F60CF1EA)
+[05:53:54] radio HUD fit: gameplay map=unknown gps=unknown stats=unknown; estimated radar=1 vehicle-name=0 right-stats=0 scale=1.00 edges=0
+[05:54:00] custom-radio: game radio station 00000000 (wheel current=clone: 0)
+[05:54:00] radio HUD fit: gameplay map=unknown gps=unknown stats=unknown; estimated radar=1 vehicle-name=1 right-stats=0 scale=1.00 edges=0
+[05:54:00] custom-radio: game radio station F60CF1EA = Custom (wheel current=clone: 1)
+[05:54:06] native radio: 91 s of music played; music in 26673.3/s, taken 22400.8/s (-16.018%); cushion 0.70 s, rebuilt 0, waiting pumps 0; lowest game buffer 0 bytes, short pumps 0, cushion used 1
+[05:54:06] club lights: your music now: 119.0 beats per minute, a wild part
+[05:54:32] places: you hear Custom's music on foot (interior 0, room 00000000, at -872 2008 7)
+[05:54:42] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -868 2003 5)
+[05:54:48] places: you hear Custom's music on foot (interior 0, room 00000000, at -887 2010 9)
+[05:54:57] native radio: Custom's track starts (sound 002FFE96)
+[05:54:57] native radio: a voice of station buffer 0 ended after 68.7 s (playing; position 22673408 of 481352000; 0.74 s of music ready)
+[05:54:57] native radio: Custom's track starts (sound 002FFE96)
+[05:54:57] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:54:58] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -1228 2271 3)
+[05:54:58] radios: radio object 000201066B30EE82: off (station 00000000)
+[05:55:00] native radio: a voice of station buffer 0 ended after 2.2 s (playing; position 368468480 of 481352000; 0.73 s of music ready)
+[05:55:00] radios: radio object 000200766B30ED97: off, on Custom (station F60CF1EA)
+[05:55:00] places: you hear Custom's music on foot (interior 0, room 00000000, at -1228 2271 4)
+[05:55:01] native radio: Custom's voice stopped
+[05:55:02] radios: radio object 000202576B30EE86: off (station 00000000)
+[05:55:04] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -1228 2271 4)
+[05:55:04] custom-radio: music stops (car 0, left car 0, speaker 0, place 0, passing 0, paused 0)
+[05:55:11] radios: a radio object is gone
+[05:55:23] native radio: Custom's voice plays your music (song F8D, The Vault's, buffer 0)
+[05:55:23] native radio: Custom's voice playing
+[05:55:23] native radio: 145 s of music played; music in 36485.8/s, taken 33135.0/s (-9.184%); cushion 0.34 s, rebuilt 0, waiting pumps 0; lowest game buffer 0 bytes, short pumps 0, cushion used 2
+[05:55:23] club lights: your music now: 119.0 beats per minute, a wild part
+[05:55:23] places: you hear Custom's music on foot (interior 0, room 00000000, at -1228 2271 4)
+[05:55:23] custom-radio: music runs (car 0, left car 0, speaker 0, place 1, passing 0, paused 0)
+[05:55:24] custom-radio: radio clock: on to 0:12
+[05:55:24] level: Doechii - NISSAN ALTIMA (Official Audio): measured -8.8 LUFS, gain -3.2 dB
+[05:55:24] custom-radio: [Local Music] Doechii - NISSAN ALTIMA (Official Audio)
+[05:55:24] cover: no picture for Doechii - NISSAN ALTIMA (Official Audio)
+[05:55:41] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:55:43] native radio: a voice of station buffer 0 ended after 1.4 s (playing; position 372607488 of 481352000; 0.35 s of music ready)
+[05:55:43] native radio: a voice of station buffer 0 ended after 19.2 s (playing; position 204911294 of 481352000; 0.73 s of music ready)
+[05:55:43] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:56:24] native radio: 206 s of music played; music in 49106.9/s, taken 49185.8/s (+0.161%); cushion 0.73 s, rebuilt 0, waiting pumps 0; lowest game buffer 0 bytes, short pumps 1, cushion used 2
+[05:56:24] club lights: your music now: 117.0 beats per minute, a wild part
+[05:56:48] native radio: a voice of station buffer 0 ended after 64.9 s (playing; position 378846208 of 481352000; 0.71 s of music ready)
+[05:56:49] native radio: Custom's voice stopped
+[05:56:52] places: you no longer hear Custom's music on foot (interior 0, room 00000000, at -1228 2271 4)
+[05:56:52] custom-radio: music stops (car 0, left car 0, speaker 0, place 0, passing 0, paused 0)
+[05:58:55] native radio: Custom's voice plays your music (song F8D, The Vault's, buffer 0)
+[05:58:55] native radio: Custom's voice playing
+[05:58:55] native radio: 230 s of music played; music in 9158.9/s, taken 7669.9/s (-16.257%); cushion 0.34 s, rebuilt 0, waiting pumps 0; lowest game buffer 0 bytes, short pumps 0, cushion used 1
+[05:58:55] club lights: your music now: 117.0 beats per minute, a wild part
+[05:58:55] places: you hear Custom's music on foot (interior 0, room 00000000, at -1228 2271 4)
+[05:58:55] custom-radio: music runs (car 0, left car 0, speaker 0, place 1, passing 0, paused 0)
+[05:58:56] custom-radio: radio clock: on to 1:36
+[05:58:56] level: Beyoncé - Formation (Official Video): measured -11.1 LUFS, gain -0.9 dB
+[05:58:56] custom-radio: [Local Music] Beyoncé - Formation (Official Video)
+[05:58:56] cover: no picture for Beyoncé - Formation (Official Video)
+[05:58:58] native radio: a voice of station buffer 0 ended after 2.0 s (playing; position 223616702 of 481352000; 0.73 s of music ready)
+[05:58:58] native radio: Custom's voice plays your music (song F8D, The Vault's, buffer 0)
+[05:58:58] club lights: Custom: 121.5 beats per minute
+[05:59:13] native radio: a voice of station buffer 0 ended after 15.4 s (playing; position 225110718 of 481352000; 0.70 s of music ready)
+[05:59:14] native radio: Custom's voice plays your music (song F8D, The Vault's, buffer 0)
+[05:59:27] native radio: a voice of station buffer 0 ended after 13.0 s (playing; position 226431166 of 481352000; 0.70 s of music ready)
+[05:59:27] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:59:28] native radio: a voice of station buffer 0 ended after 1.4 s (playing; position 394270208 of 481352000; 0.70 s of music ready)
+[05:59:28] native radio: Custom's voice plays your music (song FF7E, buffer 0)
+[05:59:56] native radio: 290 s of music played; music in 50706.5/s, taken 47415.6/s (-6.490%); cushion 0.73 s, rebuilt 0, waiting pumps 0; lowest game buffer 0 bytes, short pumps 3, cushion used 4
+[05:59:56] club lights: your music now: 122.0 beats per minute, a wild part
+[06:00:28] native radio: a voice of station buffer 0 ended after 59.9 s (playing; position 400034304 of 481352000; 0.70 s of music ready)
+[06:00:30] native radio: Custom's voice stopped
+[06:00:31] native radio: Custom's voice playing
+[06:00:35] native radio: a voice of station buffer 0 ended after 3.7 s (playing; position 400654334 of 481352000; 0.69 s of music ready)
+[06:00:47] native radio: Custom's voice stopped
+[06:00:57] native radio: Custom's voice playing
+[06:00:57] native radio: 337 s of music played; music in 40619.0/s, taken 37288.7/s (-8.199%); cushion 1.04 s, rebuilt 0, waiting pumps 0; lowest game buffer 0 bytes, short pumps 0, cushion used 2
+[06:00:57] club lights: your music now: 122.0 beats per minute, a wild part
+[06:01:03] native radio: Custom's voice stopped
+[06:05:22] native radio: Custom's voice playing
+[06:05:22] native radio: 342 s of music played; music in 859.6/s, taken 854.1/s (-0.632%); cushion 1.07 s, rebuilt 0, waiting pumps 0; lowest game buffer 20992 bytes, short pumps 0, cushion used 0
+[06:05:22] club lights: your music now: 122.0 beats per minute, a wild part
+[06:05:24] native radio: Custom's voice stopped
