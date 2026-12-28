@@ -205,9 +205,10 @@ void fill_rect(Canvas& c, float x, float y, float w, float h, float r, float g, 
         for (int xx = x0; xx < x1; ++xx) blend(c.px[yy * c.w + xx], r, g, b, a);
 }
 
-// Text VISE's overlay fonts can't draw: they hold Latin, Cyrillic and punctuation only, so Chinese, Japanese,
-// Korean, Arabic, Greek and the like came out as "?" (issue #103). Windows draws that text (its fonts fall back to
-// ones that have the characters) into a picture, which goes on the card like the cover does.
+// Text VISE's overlay fonts can't draw: its custom fonts carry the Latin glyph ranges, so Cyrillic also came
+// out as "?" in the source note and HUD cards (playlist names, songs); other non-Latin scripts had the same
+// problem (issue #103). Windows draws that text (its fonts fall back to ones that have the characters) into
+// a picture, which goes on the card like the cover does.
 bool needs_system_font(const std::string& t)
 {
     for (size_t i = 0; i < t.size();) {
@@ -219,7 +220,7 @@ bool needs_system_font(const std::string& t)
         else if (c >= 0xC0) { cp = c & 0x1F; n = 2; }
         for (int k = 1; k < n && i + k < t.size(); ++k) cp = cp << 6 | ((unsigned char)t[i + k] & 0x3F);
         i += n;
-        if (cp < 0x250 || (cp >= 0x400 && cp <= 0x4FF) || (cp >= 0x2000 && cp <= 0x206F)) continue;
+        if (cp < 0x250 || (cp >= 0x2000 && cp <= 0x206F)) continue;
         return true;
     }
     return false;
@@ -1055,6 +1056,8 @@ bool bridge_draw(const fm::UiBridge* b)
     };
     const bool can_measure = b->size >= offsetof(fm::UiBridge, measure_text) + sizeof(void*) && b->measure_text;
     const bool has_ex = b->size >= offsetof(fm::UiBridge, draw_text_ex) + sizeof(void*) && b->draw_text_ex;
+    const bool has_canvas = b->size >= offsetof(fm::UiBridge, draw_canvas) + sizeof(void*) && b->create_canvas &&
+                            b->update_canvas && b->draw_canvas;
     // Fonts sized to the window (loaded once per size; usable from the next frame).
     const int times_px = std::max(12, (int)std::lround(sh * s.text_size));
     const int ctl_px = fm::hud::card_px(sw,sh);
@@ -1117,8 +1120,6 @@ bool bridge_draw(const fm::UiBridge* b)
     if(ctl || np_k>0){
         const uint32_t faces[]={g_font_labels?g_font_labels:g_font_ctl,g_font_np?g_font_np:g_font_ctl,
                                 g_font_head?g_font_head:g_font_ctl,g_font_ctl};
-        const bool has_canvas=b->size>=offsetof(fm::UiBridge,draw_canvas)+sizeof(void*) && b->create_canvas &&
-                              b->update_canvas && b->draw_canvas;
         auto cards=fm::hud::layout(s,sw,sh,ctl,np_k>0,
             [&](fm::hud::Face face,const std::string& t){
                 font=faces[face];
@@ -1183,9 +1184,27 @@ bool bridge_draw(const fm::UiBridge* b)
         const std::string& t = s.source;
         float w, h;
         text_size(t, w, h);
+        fm::TextPicture* pic = nullptr;
+        if (has_canvas && fm::needs_system_font(t)) {
+            pic = fm::system_text(b, t, std::max(8, (int)std::lround(h * 0.78f)));
+            if (pic) {
+                if (!pic->canvas) pic->canvas = b->create_canvas(b->ctx, (uint32_t)pic->w, (uint32_t)pic->h);
+                if (pic->canvas && !pic->uploaded)
+                    pic->uploaded = b->update_canvas(b->ctx, pic->canvas, pic->rgba.data(), pic->rgba.size(),
+                                                     (uint32_t)pic->w * 4) != 0;
+                if (pic->uploaded) w = pic->w * (h / (float)pic->h);
+                else pic = nullptr;
+            }
+        }
         const float px = bx + bw / 2 - w / 2 - h * 0.6f, py = by - h * 2.6f;
         b->draw_rect(b->ctx, px, py, w + h * 1.2f, h * 1.5f, 0, 0, 0, 0.55f * src_k, h * 0.4f);
-        shadow_text(px + h * 0.6f, py + h * 0.25f, t, src_k);
+        if (pic) {
+            const float tx = px + h * 0.6f, ty = py + h * 0.25f;
+            b->draw_canvas(b->ctx, pic->canvas, tx + 2.f, ty + 2.f, w, h, 0, 0, 0, 0.6f * src_k);
+            b->draw_canvas(b->ctx, pic->canvas, tx, ty, w, h, 1, 1, 1, src_k);
+        } else {
+            shadow_text(px + h * 0.6f, py + h * 0.25f, t, src_k);
+        }
     }
     if (vol_k > 0) {
         float tw, th;

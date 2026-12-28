@@ -29,7 +29,9 @@ struct Get {
     std::string url;
     const wchar_t* agent = L"GTA6CustomRadio/1.0";
     std::wstring headers;                       // "Name: value\r\n" lines
+    std::wstring accept = L"application/json";  // the Accept header
     bool lan_any_certificate = false;           // https to a home network address: don't check the certificate
+    bool follow_redirects = false;              // follow 301/302/... (WinHTTP does it, up to its limit)
     int receive_ms = 60000;                     // longest wait for the server to send something
     const std::atomic<bool>* quit = nullptr;    // gives up when set
 };

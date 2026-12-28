@@ -131,10 +131,10 @@ Field group_name_field{"@group_name","Group name","Music sources","","text","",0
 void NativePane::layout(){
     if(!pages[0].empty())return;
     for(const auto& p:settings_order){
-        if(auto f=field(p.key); f && f->tier!=Tier::ini)pages[p.tab].push_back(f);
+        if(auto f=field(p.key); f && f->tier!=Tier::ini && !yandex_only_hidden(f->key))pages[p.tab].push_back(f);
     }
     for(const auto& f:fields()){
-        if(f.tier==Tier::ini || placement(f))continue;
+        if(f.tier==Tier::ini || placement(f) || yandex_only_hidden(f.key))continue;
         int t=advanced_tab;
         if(f.tier!=Tier::advanced){
             t=0;
@@ -235,11 +235,9 @@ void NativePane::refresh(){
         const auto begin=rows.size();
         bool modified=false;
         if(t==sources_tab){
-            add(t,"Library","files.open","Local Files","Browse your songs, open the music folder or remove a song from your library.",NativeRow::action,0,1,true);
-            add(t,"Library","links.open","YouTube Links","Add or remove YouTube and YouTube Music links, or retry a failed link.\n\n"+youtube_access,NativeRow::action,0,1,true);
             if(menu.act.sources)
                 add(t,"Library","sources.open","Your sources",
-                    "Turn each music source on or off: the music folder, each link, stream and playlist, and the apps.\n\n"
+                    "Turn each Yandex Music source on or off: your liked tracks and your playlists.\n\n"
                     "Off: it isn't one of Custom's sources. With Multiple stations, it doesn't get a station of its own "
                     "(from the next time the game starts).",NativeRow::action,0,1,true);
         }
@@ -766,7 +764,7 @@ void NativePane::source_rows(){
     action(title,"list","Return to Music sources",
         "Each switch turns a music source on or off. Off: it isn't one of Custom's sources, and with Multiple stations it "
         "doesn't get a station of its own (from the next time the game starts). Its link, playlist or files are kept.");
-    if(source_items.empty())action(title,"empty","No sources yet","Add songs, links, streams or a playlist first.",false);
+    if(source_items.empty())action(title,"empty","No sources yet","Add a Yandex Music source in yandex.ini and restart the game.",false);
     for(size_t i=0;i<source_items.size() && i<size_t(library_window);++i){
         const auto& s=source_items[i];
         add(current_tab,title,"src."+std::to_string(i),s.label,s.help,NativeRow::toggle,s.on?1:0,1,true);

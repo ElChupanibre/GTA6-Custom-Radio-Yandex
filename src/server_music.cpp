@@ -2,6 +2,7 @@
 #include "server_music.hpp"
 #include "plex.hpp"
 #include "subsonic.hpp"
+#include "yandex.hpp"
 
 #include <windows.h>
 #include <winhttp.h>
@@ -120,7 +121,11 @@ unsigned long http_get(const Get& get, std::string* body, const std::wstring& fi
                       SECURITY_FLAG_IGNORE_CERT_DATE_INVALID;
             WinHttpSetOption(req, WINHTTP_OPTION_SECURITY_FLAGS, &f, sizeof f);
         }
-        const std::wstring hdr = L"Accept: application/json\r\n" + get.headers;
+        if (get.follow_redirects) {
+            DWORD policy = WINHTTP_OPTION_REDIRECT_POLICY_ALWAYS;
+            WinHttpSetOption(req, WINHTTP_OPTION_REDIRECT_POLICY, &policy, sizeof policy);
+        }
+        const std::wstring hdr = L"Accept: " + get.accept + L"\r\n" + get.headers;
         if (call.wait(WinHttpSendRequest(req, hdr.c_str(), (DWORD)-1L, nullptr, 0, 0, context)) &&
             call.wait(WinHttpReceiveResponse(req, nullptr))) {
             DWORD sz = sizeof status;
@@ -306,7 +311,7 @@ void SongCache::fetch_now(const std::string& id)
 
 SongCache* server_songs(const std::string& id)
 {
-    for (SongCache* c : {&plex_songs(), &subsonic_songs()})
+    for (SongCache* c : {&plex_songs(), &subsonic_songs(), &yandex_songs()})
         if (c->owns(id)) return c;
     return nullptr;
 }

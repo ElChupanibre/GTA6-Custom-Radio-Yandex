@@ -45,6 +45,7 @@
 #include "youtube.hpp"
 #include "plex.hpp"
 #include "subsonic.hpp"
+#include "yandex.hpp"
 #include "spotify.hpp"
 #include "level.hpp"
 #include "lyrics.hpp"
@@ -139,7 +140,7 @@ constexpr const char* kModVersion = "2.0.4";   // also VERSION and lyrics.cpp's 
 struct Config {
     bool radio_off_mode = false;     // mode=radio_off
     bool wheel_mode = true;          // mode=wheel: Custom station on the radio wheel
-    std::string station_name = "Custom";
+    std::string station_name = "Яндекс Музыка";
     bool custom_text = true;
     int  station_icon = -1;
     std::string custom_logo = "logo.png";   // picture in the data folder; shown as Custom's logo if it exists
@@ -240,13 +241,13 @@ struct Config {
     int  yt_cache_mb = 2048;
     int  yt_preload = 0;                              // 0 off, 1 a number of songs, 2 a size
     int  yt_preload_songs = 50, yt_preload_mb = 500;
-    bool spotify = true;                              // "Spotify" source on Custom
+    bool spotify = false;                             // Yandex-only build (the source is off)
     std::string spotify_player = "auto";              // auto | app | browser
     bool spotify_launch = true;
     bool apple_music = false;                         // "Apple Music" source on Custom
     std::string apple_music_player = "auto";          // auto | app | browser | window
     bool apple_music_launch = true;
-    bool tidal = true;                                // "TIDAL" source on Custom
+    bool tidal = false;                               // Yandex-only build (the source is off)
     bool tidal_launch = true;                         // start the TIDAL app when its source is selected
     bool media_app = false;                           // "Media app" source: any app or browser tab Windows lists (#113)
     bool double_tap_custom = true;                    // double-tap D-pad Right in a vehicle: back to your station (#117)
@@ -300,7 +301,7 @@ const char kDefaultIni[] =
     "; mode = radio_off  Custom plays whenever the game radio is set to OFF on the radio wheel\n"
     "mode=wheel\n"
     "; wheel mode: name shown on the radio wheel\n"
-    "station_name=Custom\n"
+    "station_name=Яндекс Музыка\n"
     "; 1 = Custom is a station of the game itself (car, speakers, outside: real direction, distance,\n"
     ";     walls). 0 = the plugin plays it itself (the settings marked [own player]); also used when the\n"
     ";     game version is one the native station doesn't know. Restart the game to switch.\n"
@@ -584,7 +585,7 @@ const char kDefaultIni[] =
     "; Spotify: a \"Spotify\" music source on Custom that steers the Spotify app or the web player\n"
     "; (play / pause, next, previous, scrubbing, song info, volume) through Windows' media controls.\n"
     "; No login or Premium needed. spotify_player: auto (app first, else a browser), app, or browser\n"
-    "spotify=1\n"
+    "spotify=0\n"
     "spotify_player=auto\n"
     "; 1 = start the Spotify app when you pick the Spotify source and no player is open\n"
     "spotify_launch=1\n"
@@ -601,7 +602,7 @@ const char kDefaultIni[] =
     ";\n"
     "; TIDAL: a \"TIDAL\" source that steers the TIDAL app the same way (no web player).\n"
     "; TIDAL's audio plays through the game like Spotify's (recorded from the app).\n"
-    "tidal=1\n"
+    "tidal=0\n"
     "; 1 = start the TIDAL app when you pick the TIDAL source and no player is open\n"
     "tidal_launch=1\n"
     "; 1 = a \"Media app\" source: whatever app or browser tab is playing in Windows' media controls ([untitled],\n"
@@ -1397,7 +1398,7 @@ std::string g_saved_id, pending_source;
 std::string g_resume_source, g_resume_song;   // remember_position: the source id, and the song's file or id (UTF-8)
 double g_resume_pos = 0;
 std::array<std::string,fm::RadioEngine::kMaxStations> source_ids; // game tick owns these
-std::string plex_scope, subsonic_scope;   // empty = off
+std::string plex_scope, subsonic_scope, yandex_scope;   // empty = off
 
 // Persist opaque keys, not network addresses, credentials or link query parameters.
 static std::string source_key(const char* prefix, const std::string& value) {
@@ -1409,10 +1410,12 @@ static std::string youtube_id(const std::string& url) { return source_key("yt:",
 static std::string server_list_id(const std::string& scope, const std::string& key) { return scope+source_key("list:",key); }
 static std::string plex_id(const std::string& key) { return server_list_id(plex_scope,key); }
 static std::string subsonic_id(const std::string& key) { return server_list_id(subsonic_scope,key); }
+static std::string yandex_id(const std::string& key) { return server_list_id(yandex_scope,key); }
 // A source of a music server that is on: its list may still have to be read.
 static bool server_source(const std::string& id) {
     return (!plex_scope.empty() && id.starts_with(plex_scope)) ||
-           (!subsonic_scope.empty() && id.starts_with(subsonic_scope));
+           (!subsonic_scope.empty() && id.starts_with(subsonic_scope)) ||
+           (!yandex_scope.empty() && id.starts_with(yandex_scope));
 }
 
 int g_saved_station = -1;              // Custom's source (Local Music / stream index)
@@ -2197,8 +2200,8 @@ void classify_station(ExtraStation& s)
         // YouTube and SoundCloud links come through yt-dlp; any other link is an internet radio stream (#112).
         s.src.youtube = !fm::menu::link_url(url).empty() || has(kind, "youtube.com/") || has(kind, "youtu.be/");
         s.src.live_ffmpeg = !s.src.youtube;
-    } else if (kind.rfind("plex:", 0) == 0 || kind.rfind("subsonic:", 0) == 0) {
-        // A Plex / Subsonic source (as source_key writes it): its songs come from the server's list (take_server_lists).
+    } else if (kind.rfind("plex:", 0) == 0 || kind.rfind("subsonic:", 0) == 0 || kind.rfind("yandex:", 0) == 0) {
+        // A Plex / Subsonic / Yandex source (as source_key writes it): its songs come from the server's list (take_server_lists).
         std::string url = s.source;
         while (!url.empty() && (url.front() == ' ' || url.front() == '\t')) url.erase(url.begin());
         while (!url.empty() && (url.back() == ' ' || url.back() == '\t')) url.pop_back();
@@ -2210,8 +2213,10 @@ void classify_station(ExtraStation& s)
     s.streaming = s.src.media != 0 || !s.src.url.empty();
 }
 
-bool server_source(const fm::Station& st) { return st.url.rfind("plex:", 0) == 0 || st.url.rfind("subsonic:", 0) == 0; }
-// Plex / Subsonic sources of Custom's that are stations of their own: Custom's source -> the station (g_extras index).
+bool server_source(const fm::Station& st) {
+    return st.url.rfind("plex:", 0) == 0 || st.url.rfind("subsonic:", 0) == 0 || st.url.rfind("yandex:", 0) == 0;
+}
+// Plex / Subsonic / Yandex sources of Custom's that are stations of their own: Custom's source -> the station (g_extras index).
 std::map<int, std::pair<int, int>> g_server_x;
 std::atomic<bool> g_world_dirty{false};   // a station's world settings changed on the Stations page   // -> {station (g_extras index), its source there (a group's member)}
 
@@ -3050,39 +3055,31 @@ bool save_sources_off()
     return ok;
 }
 bool app_source(const std::string& id) { return id == "spotify" || id == "apple" || id == "tidal" || id == "media"; }
-// Takes a source off Custom (or puts it back), keeping at least one: with none left, Local Music comes back.
+// Takes a source off Custom (or puts it back), keeping at least one.
 void set_custom_source_off(int i, bool off)
 {
-    if (off && !g_engine.station_off(i) && g_engine.visible_count() == 1 && !g_has_local)
-        g_has_local = g_engine.add_station({L"Local Music", ""}) >= 0;
     if (off && !g_engine.station_off(i) && g_engine.visible_count() == 1) return;   // the last one stays
     g_engine.set_station_off(i, off);
 }
-// What the Your sources page lists: Custom's sources (not the apps, not links taken out of youtube.txt).
+// What the Your sources page lists: Custom's Yandex Music sources.
 std::vector<fm::menu::SourceRow> menu_sources()
 {
-    std::set<std::string> links;
-    for (const auto& k : g_yt_known) links.insert(source_key("yt:", k));
     std::vector<fm::menu::SourceRow> out;
     std::set<std::string> listed;
     const int n = (int)g_engine.station_count();
     for (int i = 0; i < n && i < (int)source_ids.size(); ++i) {
         const std::string& id = source_ids[i];
-        if (id.empty() || app_source(id) || !listed.insert(id).second) continue;
-        if (id.starts_with("yt:") && !links.count(id)) continue;   // taken out of youtube.txt
+        if (id.empty() || id == "local" || app_source(id) || !listed.insert(id).second) continue;
         fm::menu::SourceRow r;
         r.id = id;
         r.label = narrow(g_engine.station_name(i));
-        std::string what = id == "local" ? "Your music folder." : id.starts_with("yt:") ? "A YouTube, YouTube Music or SoundCloud link."
-                         : id.starts_with("stream:") ? "An internet radio stream (streams.txt)."
-                         : (!plex_scope.empty() && id.starts_with(plex_scope)) ? "A Plex playlist."
-                         : (!subsonic_scope.empty() && id.starts_with(subsonic_scope)) ? "A Subsonic playlist." : "A music source.";
-        if (r.label.empty()) r.label = id == "local" ? "Local Music" : "Source " + std::to_string(i + 1);
+        std::string what = (!yandex_scope.empty() && id.starts_with(yandex_scope)) ? "A Yandex Music source." : "A music source.";
+        if (r.label.empty()) r.label = "Source " + std::to_string(i + 1);
         r.on = !g_sources_off.count(id);
         r.help = what + "\n\nOff: it isn't one of Custom's sources" +
                  std::string(g_started_separate ? ", and it doesn't get a station of its own (the next time the game starts)."
                                                 : ". With Multiple stations, it doesn't get a station of its own either.") +
-                 " Its music, link or playlist is kept.";
+                 " Its playlist is kept.";
         if (g_moved_sources.count(i)) r.help += "\n\nNow a station of its own: a change here applies the next time the game starts.";
         out.push_back(std::move(r));
     }
@@ -3231,8 +3228,6 @@ bool reload_youtube_txt()
         g_yt_failed.erase(url);
         g_yt_known.erase(g_yt_known.begin() + k);
         if (const auto it = g_yt_station.find(url); it != g_yt_station.end()) {
-            if (!g_has_local && !g_engine.station_off(it->second) && g_engine.visible_count() == 1)
-                g_has_local = g_engine.add_station({L"Local Music", ""}) >= 0;
             const std::string name = narrow(g_engine.station_name(it->second));
             g_engine.set_station_off(it->second, true);
             note("Removed from Custom: " + name);
@@ -3429,6 +3424,10 @@ static std::vector<fm::menu::StationRow> menu_stations()
         else if (s.src.url.rfind("subsonic:", 0) == 0) {
             what = "Plays from Subsonic: " + (s.src.url.rfind("subsonic:name:", 0) == 0 ? s.src.url.substr(14) : s.name);
             tag = "Subsonic";
+        }
+        else if (s.src.url.rfind("yandex:", 0) == 0) {
+            what = "Plays from Yandex Music: " + s.name;
+            tag = "Yandex Music";
         }
         else if (s.src.youtube) { what = "Plays a YouTube link:\n" + s.src.url; tag = "YouTube"; }
         else if (!s.src.url.empty()) { what = "Plays an internet radio stream:\n" + s.src.url; tag = "Internet radio"; }
@@ -4139,8 +4138,6 @@ void VISE_CALL on_tick(void*, double dt)
     const bool pad_repeat_on_hold = g_cfg.pad_repeat && g_cfg.pad_repeat == g_cfg.pad_wheel_hold_repeat;
     const bool k_repeat = (g_keys.pressed(g_cfg.key_repeat, focused) ||
                            (!pad_repeat_on_hold && pad_combo(g_cfg.pad_repeat))) && input;
-    check_youtube_txt();
-    take_added_youtube();
     take_server_lists();
     static double s_remember = 10.0;
     if ((s_remember -= dt) <= 0.0) { s_remember = 10.0; if (g_active) remember_position(false); }
@@ -5593,7 +5590,6 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         GetFileAttributesW(old_dir.c_str()) != INVALID_FILE_ATTRIBUTES)
         migrated = MoveFileW(old_dir.c_str(), dir.c_str()) != 0;
     CreateDirectoryW(dir.c_str(), nullptr);
-    CreateDirectoryW((dir + L"\\music").c_str(), nullptr);
     write_text_if_missing(dir + L"\\radio.ini", kDefaultIni);
     add_missing_ini_keys(dir + L"\\radio.ini");
     g_log_file = start_radio_log(dir);
@@ -5610,15 +5606,17 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         return VISE_OK;
     }
     g_cfg = load_config(dir + L"\\radio.ini");
+    // Yandex-only build: the other players are never offered, whatever an older radio.ini says.
+    g_cfg.spotify = false;
+    g_cfg.apple_music = false;
+    g_cfg.tidal = false;
+    g_cfg.media_app = false;
     // Only launch from the normal plugin directory on the supported runner.
     if (g_cfg.wheel_mode && g_cfg.game_sound && g_cfg.soloist_prepare_early &&
         g_cfg.spotify && g_cfg.spotify_player != "browser" &&
         data_root == mdir && !_wcsicmp(executable.c_str(),(bin+L"\\vodka.exe").c_str()) &&
         !_wcsicmp(mdir.c_str(),(bin+L"\\plugins").c_str()))
         start_soloist_worker(dir,mdir);
-    logf("custom-radio: Spotify levels (call %d, dialogue %d, cutscene %d)",
-         g_cfg.spotify_call_volume, g_cfg.spotify_dialogue_volume, g_cfg.spotify_cutscene_volume);
-    logf("custom-radio: parked Spotify early fade, range %.1f m, outside %.0f%%", g_cfg.outside_range, 100.f * g_cfg.outside_volume);
     volume_saves={};
     setup_radio_menu();
     fm::wheel_set_icon_slot(g_cfg.station_icon);
@@ -5633,7 +5631,6 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
     apply_game_sound();
 
     std::vector<std::wstring> files;
-    scan_music(dir + L"\\music", files);
     std::vector<fm::Station> stations;
     // Multiple stations: Custom always has Local Music (first), even with no songs yet, so every source that becomes a
     // station of its own leaves Custom. Without it Custom kept them all, and a source on both (Spotify on Custom and on
@@ -5681,89 +5678,44 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         ma.media = 4;
         stations.push_back(std::move(ma));
     }
-    write_text_if_missing(dir + L"\\youtube.txt", kDefaultYoutube);
-    std::vector<std::string> yt_urls;
-    std::vector<int> yt_station;
     g_data_dir = dir;
     g_lyrics.start(&logf, dir);
     g_cover.start(&logf);
-    g_yt_txt_time = file_time(dir + L"\\youtube.txt");
     const auto startup_source_limit = library_slot_limit();
-    for (auto& s : load_youtube(dir + L"\\youtube.txt")) {
-        if (stations.size() >= startup_source_limit) break;
-        if (s.name.empty()) s.name = widen("YouTube " + std::to_string(yt_urls.size() + 1));
-        const auto key=youtube_key(s.url);
-        g_yt_known.push_back(key);
-        g_yt_station[key] = (int)stations.size();
-        yt_station.push_back((int)stations.size());
-        yt_urls.push_back(s.url);
-        stations.push_back(std::move(s));
-    }
-    write_text_if_missing(dir + L"\\streams.txt", kDefaultStreams);
+    // Yandex-only build: YouTube, live streams, Plex and Subsonic are never read or started.
+    // The empty declarations stay because the shared playback and caching code still refers to them.
+    std::vector<std::string> yt_urls;
+    std::vector<int> yt_station;
     bool has_live_streams = false;
-    for (auto& s : load_streams(dir + L"\\streams.txt")) {
-        if (stations.size() >= startup_source_limit) {
-            logf("custom-radio: source limit reached; remaining live streams were not added");
-            break;
-        }
-        has_live_streams = true;
-        stations.push_back(std::move(s));
-    }
-    // Plex: a source for each playlist named in plex.txt (and "library"); "*" adds the server's playlists
-    // once they're read.
-    write_text_if_missing(dir + L"\\plex.txt", kDefaultPlex);
-    PlexSetup plex = load_plex(dir + L"\\plex.txt");
-    std::vector<int> plex_station;   // per plex.sources entry: its station, or -1 ("*")
-    if (plex.on()) {
-        auto server=plex.cfg.server;
-        while(!server.empty() && server.back()=='/')server.pop_back();
-        if(server.find("://")==std::string::npos)server="http://"+server;
-        plex_scope=source_key("plex:",server)+":";
-        plex.cfg.dir = dir;
-        for (const std::string& w : plex.sources) {
-            if (w == "*") { plex_station.push_back(-1); continue; }
-            if (stations.size() >= startup_source_limit) {
-                plex_station.push_back(-1);
-                continue;
-            }
-            fm::Station s;
-            std::string lw = w;
-            for (char& c : lw) c = (char)tolower((unsigned char)c);
-            s.name = widen(lw == "library" ? std::string("Plex Library") : w);
-            s.url = "plex:" + w;
-            s.youtube = true;   // songs come in a list, like a YouTube playlist's
-            plex_station.push_back((int)stations.size());
-            stations.push_back(std::move(s));
-        }
-    } else if (!plex.cfg.server.empty() || !plex.cfg.token.empty()) {
-        logf("plex: plex.txt needs both server= and token= filled in; Plex is off");
-    }
-    // Subsonic (Navidrome, Gonic, Airsonic, ...): the same, from subsonic.ini.
-    write_text_if_missing(dir + L"\\subsonic.ini", fm::kDefaultSubsonicIni);
-    fm::SubsonicConfig subsonic;
-    if (std::string text; read_text(dir + L"\\subsonic.ini", text)) subsonic = fm::subsonic_parse(text);
+    PlexSetup plex;                       // plex.on() is false: no plex.txt is read
+    std::vector<int> plex_station;
+    fm::SubsonicConfig subsonic;          // subsonic.on() is false: no subsonic.ini is read
+    std::vector<int> subsonic_station;
     const auto subsonic_wanted = fm::subsonic_sources(subsonic);
-    std::vector<int> subsonic_station;   // per subsonic_wanted entry: its station, or -1 ("*", or no room)
-    if (subsonic.on()) {
-        subsonic_scope=source_key("subsonic:",subsonic.server)+":";
-        subsonic.dir = dir;
-        for (const auto& w : subsonic_wanted) {
-            if (w.kind == fm::SubsonicSource::all_playlists || stations.size() >= startup_source_limit) {
-                subsonic_station.push_back(-1);
-                continue;
-            }
-            fm::Station s;
-            s.name = widen(w.name);
-            s.url = "subsonic:" + (w.key.empty() ? "name:" + w.name : w.key);
-            s.youtube = true;   // songs come in a list, like a YouTube playlist's
-            subsonic_station.push_back((int)stations.size());
-            stations.push_back(std::move(s));
+    // Yandex Music: "Мне нравится" and your playlists, from yandex.ini.
+    write_text_if_missing(dir + L"\\yandex.ini", fm::kDefaultYandexIni);
+    fm::YandexConfig yandex;
+    if (std::string text; read_text(dir + L"\\yandex.ini", text)) yandex = fm::yandex_parse(text);
+    const auto yandex_wanted = fm::yandex_sources(yandex);
+    std::vector<int> yandex_station;   // per yandex_wanted entry: its station, or -1 ("*", or no room)
+    // Yandex-only build: Yandex sources are the only music sources. They are created even before a
+    // token is filled in, so the station has its name and logo; the list is read once a token is set.
+    yandex_scope = "yandex:";
+    yandex.dir = dir;
+    for (const auto& w : yandex_wanted) {
+        if (w.kind == fm::YandexSource::all_playlists || stations.size() >= startup_source_limit) {
+            yandex_station.push_back(-1);
+            continue;
         }
-    } else if (!subsonic.server.empty() || !subsonic.username.empty() || !subsonic.password.empty()) {
-        logf("subsonic: subsonic.ini needs server=, username= and password= filled in; Subsonic is off");
+        fm::Station s;
+        s.name = widen(w.name);
+        s.url = "yandex:" + (w.key.empty() ? "name:" + w.name : w.key);
+        s.youtube = true;   // songs come in a list, like a YouTube playlist's
+        yandex_station.push_back((int)stations.size());
+        stations.push_back(std::move(s));
     }
 
-    logf("custom-radio: %zu music files, mode=%s, data folder %s", files.size(),
+    logf("custom-radio: Yandex Music build, mode=%s, data folder %s",
          g_cfg.wheel_mode ? "wheel" : g_cfg.radio_off_mode ? "radio_off" : "hotkey", narrow(dir).c_str());
 
     if (HMODULE xi = LoadLibraryW(L"xinput1_4.dll"))
@@ -5781,12 +5733,13 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         return VISE_OK;
     }
     if (stations.empty()) {
-        // Nothing to play yet: Custom starts with an empty Local Music, which plays the songs put in the
-        // music folder from now on (and YouTube links put in youtube.txt are added as they come).
-        logf("custom-radio: no music files or YouTube links yet; songs put in %s\\music play a few seconds "
-             "later, and links put in youtube.txt are added", narrow(dir).c_str());
-        stations.push_back({L"Local Music", ""});
-        g_has_local = true;
+        // Nothing to play: an empty Yandex station keeps the build running (set liked=1 or a playlist= line).
+        logf("custom-radio: no Yandex Music sources are turned on in yandex.ini");
+        fm::Station s;
+        s.name = L"Яндекс Музыка";
+        s.url = "yandex:none";
+        s.youtube = true;
+        stations.push_back(std::move(s));
     }
 
     g_state_path = dir + L"\\state.ini";
@@ -5802,10 +5755,13 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         }else if(s.url.starts_with("subsonic:")){
             const auto key=s.url.substr(9);
             source_ids[i]=key.starts_with("name:")?subsonic_scope+source_key("",key):subsonic_id(key);
+        }else if(s.url.starts_with("yandex:")){
+            const auto key=s.url.substr(7);
+            source_ids[i]=key.starts_with("name:")?yandex_scope+source_key("",key):yandex_id(key);
         }else if(s.live_ffmpeg)source_ids[i]=source_key("stream:",s.url);
         else source_ids[i]=youtube_id(s.url);
     }
-    const int start=initial_source(stations,plex.on() || subsonic.on());
+    const int start=initial_source(stations,plex.on() || subsonic.on() || yandex.on());
     if(pending_source.empty() && g_saved_id.empty() && !g_saved_source.empty() &&
        narrow(stations[start].name)==g_saved_source)g_saved_id=source_ids[start];
     logf("custom-radio: Custom starts on its last source: %s", narrow(stations[start].name).c_str());
@@ -5817,11 +5773,6 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
         lc.target = g_cfg.level_target;
         lc.album = g_cfg.level_album;
         fm::level_start(&logf, dir, lc, files);
-    }
-    {   // Watch the music folder for new songs (also when it's empty: then Local Music appears with them)
-        CreateDirectoryW((dir + L"\\music").c_str(), nullptr);
-        g_watch_quit = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-        g_watch = std::thread(watch_music, dir + L"\\music", files);
     }
     // Separate stations: the sources turned on for Custom that become stations of their own (apps, links, and each
     // Plex / Subsonic playlist named in plex.txt / subsonic.ini; the server's "*" playlists, added later, stay on Custom).
@@ -5926,7 +5877,7 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
                 if (s.src.media) { x_media[s.src.media] = true; g_xeng[i]->request_media(); }
                 if (server_source(s.src)) {   // its songs come from the server's list (take_server_lists)
                     if (s.custom_index >= 0) g_server_x[s.custom_index] = {(int)i, 0};
-                    else logf("stations: %s plays %s, which is not turned on in plex.txt / subsonic.ini: no songs", s.name.c_str(),
+                    else logf("stations: %s plays %s, which is not turned on in plex.txt / subsonic.ini / yandex.ini: no songs", s.name.c_str(),
                               s.src.url.c_str());
                 } else if (s.src.youtube) {   // its songs come from the YouTube reader (yt_start below)
                     // A link of Custom's that is taken off it: its list goes to this station instead (read once).
@@ -5947,7 +5898,8 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
             const char* what = s.src.media == 1 ? "Spotify" : s.src.media == 2 ? "Apple Music" : s.src.media == 3 ? "TIDAL"
                              : s.src.media == 4 ? "the Media app" : s.src.live_ffmpeg ? "an internet radio stream"
                              : s.src.url.rfind("plex:", 0) == 0 ? "a Plex playlist" : s.src.url.rfind("subsonic:", 0) == 0
-                             ? "a Subsonic playlist" : s.src.youtube ? "a YouTube link" : !s.src.url.empty() ? "a stream link" : nullptr;
+                             ? "a Subsonic playlist" : s.src.url.rfind("yandex:", 0) == 0 ? "Yandex Music"
+                             : s.src.youtube ? "a YouTube link" : !s.src.url.empty() ? "a stream link" : nullptr;
             if (what)
                 logf("stations: your station %zu: \"%s\" (id %d, %08X): plays %s, %s", i + 1, s.name.c_str(), s.id, s.hash, what,
                      s.logo.empty() ? "Custom's logo" : "its own logo");
@@ -6013,6 +5965,9 @@ VISE_PLUGIN_ENTRY(const vise_host_api_v1* host, vise_plugin_info_v1* info)
     }
     if (subsonic.on()) {
         fm::subsonic_start(&logf, subsonic, subsonic_wanted, server_list_sink("subsonic", subsonic_station, subsonic_id));
+    }
+    if (yandex.on()) {
+        fm::yandex_start(&logf, yandex, yandex_wanted, server_list_sink("yandex", yandex_station, yandex_id));
     }
     g_game_vol = g_cfg.game_radio_volume;
     if (g_cfg.media_slider >= 0 && g_cfg.media_slider < 6)
@@ -6112,6 +6067,7 @@ VISE_PLUGIN_SHUTDOWN(const vise_host_api_v1* host)
     remember_position(true);
     fm::logo_off_stop();
     fm::subsonic_stop();
+    fm::yandex_stop();
     fm::custom_logo_stop();
     fm::radio_objects_uninstall();
     fm::world_mix_uninstall();

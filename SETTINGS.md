@@ -1,5 +1,7 @@
 # Custom Radio v1.7.3 settings
 
+> **Yandex Music-only fork.** This project is based on the original GTA6 Custom Radio by kunaiss. In this build only Yandex Music sources are active; settings for local files, YouTube, Plex, Subsonic, Spotify, Apple Music, TIDAL and the Media app are disabled and hidden. See the [main README](README.md) for installation and Yandex Music settings.
+
 Open **Pause → Custom Radio Settings**, then highlight a setting to see what it does and its factory default. Defaults below use the INI representation, not your saved values. The same help stays visible while you edit.
 
 Switches save when flipped, list sliders save when you release them or stop adjusting, and choosing an option saves that choice. Text, recorded shortcuts and exact numeric edits use **Save**; backing out discards the draft. Type or paste a **Station name**. Backspace deletes, Enter saves, Esc cancels. The logo filename is INI-only and loads at startup. Switching apps keeps your page and unsaved text; come back to the game to continue.
@@ -211,6 +213,8 @@ If the game is set to open the radio wheel with a single **press** of D-pad Left
 **Plex** is configured in `plex.txt` next to `radio.ini`. It stores the server, access token, playlists/library selection and cache limit. Edit it outside the game and restart to reconnect. The game menu does not display the access token.
 
 **Subsonic** servers (Navidrome, Gonic and others) are configured in `subsonic.ini` next to `radio.ini`. It stores the server, username, password, the choice of library, shuffle and playlist sources, a bitrate limit and the cache limit. Edit it outside the game and restart to reconnect. The game menu does not display the login. See [Subsonic](README.md#subsonic-navidrome-gonic-and-others) for each key.
+
+**Yandex Music** is configured in `yandex.ini` next to `radio.ini`. It stores your OAuth token, the liked-tracks and playlist selection and the cache limit. Edit it outside the game and restart to reconnect. The game menu does not display the token. See [Yandex Music](README.md#yandex-music) for each key.
 
 | Key | Where | Default | What it does |
 | --- | --- | --- | --- |

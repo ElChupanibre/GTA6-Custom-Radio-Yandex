@@ -318,7 +318,7 @@ const std::string &Menu::setting(const Field &f) const {
     return it == data.end() ? f.def : it->second;
 }
 bool Menu::show_field(const Field &f, Tier tier) const {
-    if (f.tier != tier || f.tier == Tier::ini) return false;
+    if (f.tier != tier || f.tier == Tier::ini || yandex_only_hidden(f.key)) return false;
     auto get = [&](const char *name) -> const std::string & { return setting(*field(name)); };
     if (f.key == "game_sound") return upper(get("mode")) == "WHEEL";
     if (parking_option(f) || spotify_fade_level(f) || spotify_timing(f) || spotify_vehicle_option(f)) {
@@ -527,10 +527,12 @@ Menu::Rows Menu::rows() const {
     }
     if (page == 4) {
         auto tier = advanced ? Tier::advanced : Tier::regular;
+#ifndef GTA6CR_YANDEX_ONLY
         if (!advanced && group==groups[sources_tab]) {
             add("Local Files","@files");
             add("YouTube Links","@links");
         }
+#endif
         if (group == "Controls") {
             auto cell = [&](const Field *f) { return f && show_field(*f, tier) ? display(*f,setting(*f)) : "-"; };
             for (const auto &b : bindings) {

@@ -1848,7 +1848,7 @@ void RadioEngine::worker()
             // A YouTube song that gave no sound at all: say so, and don't race through the playlist.
             if (stations_[src_station].youtube && played == 0) {
                 const std::string& url = stations_[src_station].url;
-                log_(url.rfind("plex:", 0) == 0 || url.rfind("subsonic:", 0) == 0
+                log_(url.rfind("plex:", 0) == 0 || url.rfind("subsonic:", 0) == 0 || url.rfind("yandex:", 0) == 0
                          ? "custom-radio: [%s] %s didn't play (the file from the server couldn't be read)"
                          : "custom-radio: [%s] %s didn't play (YouTube refused it, or it's unavailable)",
                      narrow(stations_[src_station].name).c_str(), src->title.c_str());

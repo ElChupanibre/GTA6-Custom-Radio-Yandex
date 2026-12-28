@@ -100,6 +100,7 @@ def main():
                       ("beat finder", t / "gta6cr_beat_track.exe"),
                       ("audio files", t / "gta6cr_tests.exe", "tests/data"),
                       ("music servers", t / "gta6cr_subsonic_tests.exe", out / "subsonic"),
+                      ("Yandex Music", t / "gta6cr_yandex_tests.exe", out / "yandex"),
                       ("settings file", t / "gta6cr_menu_tests.exe", "package/plugins/gta6-custom-radio/radio.ini"),
                       ("switch drawing", t / "gta6cr_switch_raster.exe"),
                       ("settings saving", t / "gta6cr_menu_persistence.exe"),

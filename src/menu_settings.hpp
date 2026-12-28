@@ -55,4 +55,20 @@ const std::vector<ControlsPreset> &controls_presets();
 const ControlsPreset *controls_preset(const std::string &value);
 // The menu's view of radio.ini: binding values replaced with the selected preset's.
 void apply_controls_preset(std::map<std::string, std::string> &values);
+
+// This build plays Yandex Music only. Settings that belong to the other sources are hidden from
+// both menus; the fields stay in the table so old radio.ini files and internal lookups keep working.
+inline bool yandex_only_hidden(const std::string &key)
+{
+#ifdef GTA6CR_YANDEX_ONLY
+    return key.starts_with("spotify") || key.starts_with("soloist_") || key.starts_with("apple_music") ||
+           key.starts_with("tidal") || key.starts_with("youtube_") ||
+           key == "media_app" || key == "hide_uninstalled" ||
+           key == "play_outside_car" || key == "outside_range" || key == "outside_volume" ||
+           key == "speech_hold_ms";
+#else
+    (void)key;
+    return false;
+#endif
+}
 } // namespace fm::menu
